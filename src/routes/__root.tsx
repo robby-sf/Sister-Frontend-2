@@ -4,6 +4,8 @@ import { Outlet, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanstackDevtools } from '@tanstack/react-devtools'
 import appCss from '../styles.css?url'
+import { DashboardLayout } from "@/components/dashboard-layout"
+
 
 export const Route = createRootRoute({
   head: () => ({
@@ -16,7 +18,10 @@ export const Route = createRootRoute({
   }),
   component: () => (
     <>
+      <DashboardLayout>
       <Outlet />
+      </DashboardLayout>
+      
       <TanstackDevtools
         config={{
           position: 'bottom-left',

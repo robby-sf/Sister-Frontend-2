@@ -9,8 +9,26 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TambahAbsenRouteImport } from './routes/tambahAbsen'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CheckAbsenRouteImport } from './routes/checkAbsen'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TambahAbsenRoute = TambahAbsenRouteImport.update({
+  id: '/tambahAbsen',
+  path: '/tambahAbsen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckAbsenRoute = CheckAbsenRouteImport.update({
+  id: '/checkAbsen',
+  path: '/checkAbsen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +37,61 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checkAbsen': typeof CheckAbsenRoute
+  '/dashboard': typeof DashboardRoute
+  '/tambahAbsen': typeof TambahAbsenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checkAbsen': typeof CheckAbsenRoute
+  '/dashboard': typeof DashboardRoute
+  '/tambahAbsen': typeof TambahAbsenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checkAbsen': typeof CheckAbsenRoute
+  '/dashboard': typeof DashboardRoute
+  '/tambahAbsen': typeof TambahAbsenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/checkAbsen' | '/dashboard' | '/tambahAbsen'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/checkAbsen' | '/dashboard' | '/tambahAbsen'
+  id: '__root__' | '/' | '/checkAbsen' | '/dashboard' | '/tambahAbsen'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckAbsenRoute: typeof CheckAbsenRoute
+  DashboardRoute: typeof DashboardRoute
+  TambahAbsenRoute: typeof TambahAbsenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tambahAbsen': {
+      id: '/tambahAbsen'
+      path: '/tambahAbsen'
+      fullPath: '/tambahAbsen'
+      preLoaderRoute: typeof TambahAbsenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkAbsen': {
+      id: '/checkAbsen'
+      path: '/checkAbsen'
+      fullPath: '/checkAbsen'
+      preLoaderRoute: typeof CheckAbsenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckAbsenRoute: CheckAbsenRoute,
+  DashboardRoute: DashboardRoute,
+  TambahAbsenRoute: TambahAbsenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
